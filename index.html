@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wanderlust · Sahara, Everest, Sydney</title>
+  <!--  simple, clean font  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #faf7f2;
+      font-family: 'Inter', sans-serif;
+      color: #1e1e2a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .blog-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    /* header with minimal diagonal hint */
+    .hero {
+      background: linear-gradient(135deg, #bc8c5c 0%, #e7d6bf 70%, #4a6b8f 100%);
+      padding: 3rem 2.5rem 2.5rem 2.5rem;
+      color: #1e1e2a;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      max-width: 800px;
+    }
+
+    .hero .sub {
+      font-size: 1.2rem;
+      font-weight: 300;
+      margin-top: 0.75rem;
+      border-left: 4px solid #1e1e2a;
+      padding-left: 1.2rem;
+      opacity: 0.85;
+    }
+
+    /* post meta */
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: #ffffff;
+      border-bottom: 1px solid #eae2d7;
+      font-size: 0.95rem;
+      color: #5b4f44;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .date {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .date span {
+      background: #eee7df;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    /* main content */
+    .content {
+      padding: 2.5rem;
+    }
+
+    /* three destinations */
+    .destinations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0 1.5rem 0;
+    }
+
+    .card {
+      flex: 1 1 200px;
+      background: #fefcf9;
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+      border: 1px solid #f0e9e0;
+      transition: all 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #bc8c5c;
+      box-shadow: 0 15px 25px -10px rgba(146, 103, 61, 0.15);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .location-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .card .highlight {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #a76f48;
+      margin-bottom: 1rem;
+      border-bottom: 1px dashed #e1cfbc;
+      padding-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #2b2b35;
+      margin-bottom: 1.2rem;
+    }
+
+    .card .story {
+      font-style: italic;
+      background: #f4eee7;
+      padding: 0.8rem 1rem;
+      border-radius: 18px;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #2e2b27;
+    }
+
+    /* inline photo moments (pure css) */
+    .memory-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 3rem 0 2rem 0;
+      justify-content: center;
+    }
+
+    .memory {
+      flex: 1 1 180px;
+      background: #e9ddd2;
+      border-radius: 40px 40px 20px 20px;
+      padding: 1.5rem 0.8rem 0.8rem 0.8rem;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .memory .emoji-big {
+      font-size: 3.4rem;
+      filter: drop-shadow(2px 6px 8px rgba(0,0,0,0.1));
+    }
+
+    .memory p {
+      background: white;
+      border-radius: 50px;
+      padding: 0.3rem 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 0.5rem;
+      border: 1px solid #dac6b3;
+    }
+
+    /* quote */
+    .journey-quote {
+      background: #f0ebe4;
+      padding: 2rem 2rem;
+      border-radius: 40px;
+      margin: 2.5rem 0 1rem 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      text-align: center;
+      color: #3f352d;
+      border: 1px solid #dccbbd;
+    }
+
+    .journey-quote span {
+      font-family: 'Inter', sans-serif;
+      display: block;
+      font-size: 1rem;
+      font-style: normal;
+      margin-top: 0.8rem;
+      color: #7b6856;
+      letter-spacing: 1px;
+    }
+
+    /* footer */
+    .footer-note {
+      border-top: 2px solid #e7d9cd;
+      margin-top: 2.5rem;
+      padding: 1.5rem 0 0.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: #5e5348;
+      font-size: 0.9rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .tags span {
+      background: #e4d8cd;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px dotted #dacbbd;
+      margin: 2rem 0;
+    }
+
+    /* extra for table */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 2rem 0;
+      border-radius: 24px;
+      border: 1px solid #dccbbd;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+      background: #fefcf9;
+    }
+    th {
+      background: #5e6b5c;
+      color: white;
+      padding: 10px 5px;
+      border: 1px solid #9b8978;
+    }
+    td {
+      padding: 8px 5px;
+      border: 1px solid #cbb9a8;
+      text-align: center;
+    }
+    td:first-child { background: #f2eae1; }
+
+    /* nested list style */
+    .nested-list {
+      background: #f4eee7;
+      padding: 1rem 1.8rem;
+      border-radius: 24px;
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 1.5rem; }
+      .content { padding: 1.5rem; }
+      .meta { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blog-container">
+    <div class="hero">
+      <h1>Dust, peaks & harbour lights</h1>
+      <div class="sub">A personal log · Sahara · Everest · Sydney</div>
+    </div>
+
+    <div class="meta">
+      <div class="date">
+        <span>✶ 17 FEB 2026</span> — 3 min read
+      </div>
+      <div class="tags">
+        <span>#desert</span>
+        <span>#mountain</span>
+        <span>#city</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <p style="font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 300;">
+        Three places that shaped my year. No filters, just footprints. From the oldest desert to the roof of the world, and finally the glittering Pacific edge — here’s my raw travel diary.
+      </p>
+
+      <!-- 3 CARD DESTINATIONS (SAHARA, EVEREST, SYDNEY) -->
+      <div class="destinations">
+        <!-- SAHARA card -->
+        <div class="card">
+          <h2>
+            <span class="location-icon">🏜️</span> Sahara
+          </h2>
+          <div class="highlight">Morocco · Merzouga</div>
+          <p>Ergs of gold, silent as ancient cathedrals. I rode a camel at dawn — the sand was apricot, and the only sound was the wind braiding dunes.</p>
+          <div class="story">“The sand remembers every step. I left mine near a nomadic camp, where mint tea tastes like mercy.”</div>
+        </div>
+
+        <!-- EVEREST card -->
+        <div class="card">
+          <h2>
+            <span class="location-icon">🏔️</span> Everest
+          </h2>
+          <div class="highlight">Nepal · Khumbu</div>
+          <p>Base camp, 5,364m. The air is thin, but the himalayan glow is thick. I watched khumbu icefall crack and pray with sherpas under prayer flags.</p>
+          <div class="story">“Oxygen is rare, yet I never felt more alive – lungs burning, stars so close.”</div>
+        </div>
+
+        <!-- SYDNEY card -->
+        <div class="card">
+          <h2>
+            <span class="location-icon">🌉</span> Sydney
+          </h2>
+          <div class="highlight">Gadigal land · NSW</div>
+          <p>Harbour breath. Ferries, salt, and the opera house like sails frozen mid-dance. I swam at Bondi at 7am – the Pacific is a cold, splendid shock.</p>
+          <div class="story">“Coffee in Surry Hills, then coastal walk from Coogee to Bronte. Whales spouting in June.”</div>
+        </div>
+      </div>
+
+      <!-- small memory mosaic (three icons) -->
+      <div class="memory-grid">
+        <div class="memory">
+          <div class="emoji-big">🐪</div>
+          <p>sahara · camel&nbsp;train</p>
+        </div>
+        <div class="memory">
+          <div class="emoji-big">⛰️</div>
+          <p>everest · prayer&nbsp;flags</p>
+        </div>
+        <div class="memory">
+          <div class="emoji-big">🦢</div>
+          <p>sydney · opera&nbsp;house</p>
+        </div>
+      </div>
+
+      <!-- /////// FORMATTED LINES (seamlessly integrated) /////// -->
+
+      <!-- line 1 bold, line 2 italics, line 3 underline, line 4 superscripts, line 5 subscript, line 6 stroke, line 7 highlight, line 8 quotation, line 9 indent, line 10 footer, line 11 line breaks, line 12 3 lines with HR, line 13 pre, line 14 lists, line 15 nested, line 17 table -->
+
+      <!-- lines 1–7 in a tight block (bold, italics, underline, sup/sub, stroke, highlight) -->
+      <div style="background: #f9f3ec; padding: 1.5rem; border-radius: 32px; margin: 2rem 0 1.5rem 0;">
+        <p><strong>⚡ bold: sahara heat, everest wind, sydney waves.</strong></p>
+        <p><em>⚡ italics: the silence of dunes, the crack of ice, the ferry’s horn.</em></p>
+        <p><u>⚡ underline: every path etched in memory — sand, snow, salt.</u></p>
+        <p>⚡ superscripts: everest base camp on 23<sup>rd</sup> Feb, sahara on 14<sup>th</sup> Mar, sydney on 7<sup>th</sup> Apr.</p>
+        <p>⚡ subscripts: H<sub>2</sub>O (ocean), SiO<sub>4</sub> (sand), CO<sub>2</sub> (thin air), NaCl (sea) — four elements.</p>
+        <p><span style="text-decoration: line-through 2px #b76363;">⚡ stroke: never thought i’d make it to all three</span> — but dreams do come true.</p>
+        <p><mark>⚡ highlight: the sahara milky way, everest prayer flags, sydney opera at dusk.</mark></p>
+      </div>
+
+      <!-- line 8 quotation, line 9 indented quotation (elegantly) -->
+      <div style="margin: 1rem 0 1.5rem 2rem; padding-left: 1rem; border-left: 4px solid #8f7b68;">
+        <p><q>line 8: the desert taught me patience, the mountain taught me humility, the harbour taught me flow.</q></p>
+        <div style="margin-left: 2rem; padding-left: 1rem; border-left: 3px solid #a48d76; font-style: italic; color: #4c6458;">
+          “line 9: and all three whispered: you are part of something larger.” — journal entry
+        </div>
+      </div>
+
+      <!-- line 10 footer (appears already in global footer, but also inline here) -->
+      <footer style="margin: 1rem 0 2rem 0; background: #e6dbcf; padding: 0.4rem 1.2rem; border-radius: 60px; display: inline-block; font-size:0.9rem;">
+        📌 line 10 · blog footer: sahara · everest · sydney — 2026
+      </footer>
+
+      <!-- line 11: line breaks (4 lines) -->
+      <div style="margin: 2rem 0 1.5rem;">
+        <p><strong>line 11 · four lines with breaks:</strong><br>
+        sunrise over erg chebbi<br>
+        yak bells at dingboche<br>
+        bondi waves before dawn<br>
+        and the taste of mint tea everywhere.</p>
+      </div>
+
+      <!-- line 12: 3 lines with HR -->
+      <div style="margin: 2rem 0;">
+        <p><strong>line 12 · three lines separated by hr:</strong></p>
+        <p>sahara · star blanket</p>
+        <hr style="margin:0.5rem 0;">
+        <p>everest · khumbu ice</p>
+        <hr style="margin:0.5rem 0;">
+        <p>sydney · harbour light</p>
+        <hr style="margin:0.5rem 0;">
+      </div>
+
+      <!-- line 13: 3-line pre block -->
+      <pre style="background: #2f3e3a; color: #f0e2d4; padding:1.2rem; border-radius:28px; margin:2rem 0; font-size:0.9rem;">
+line 13 · pre formatted
+  sahara coords: 31.1°N, 4.0°W
+  everest coords: 27.9°N, 86.8°E
+  sydney coords: 33.8°S, 151.1°E</pre>
+
+      <!-- line 14: unordered list (5 items) & ordered list (5 items) -->
+      <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 2rem 0;">
+        <div>
+          <span style="font-weight:600;">line 14 · unordered (5)</span>
+          <ul style="margin-top:0.5rem;">
+            <li>🏜️ sahara: camels at dawn</li>
+            <li>🧊 everest: khumbu icefall</li>
+            <li>🌉 sydney: bridge climb</li>
+            <li>☕ surry hills coffee</li>
+            <li>✨ milky way in the desert</li>
+          </ul>
+        </div>
+        <div>
+          <span style="font-weight:600;">line 14 · ordered (5)</span>
+          <ol style="margin-top:0.5rem;">
+            <li>marrakech</li>
+            <li>merzouga</li>
+            <li>lukla</li>
+            <li>everest base camp</li>
+            <li>sydney opera</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- line 15: nested list with 6 items -->
+      <div style="margin: 2rem 0;">
+        <span style="font-weight:600;">line 15 · nested list (6+ items)</span>
+        <div class="nested-list">
+          <ul>
+            <li>sahara
+              <ul>
+                <li>erg chebbi (1)</li>
+                <li>camel trek (2)</li>
+              </ul>
+            </li>
+            <li>everest
+              <ul>
+                <li>base camp (3)</li>
+                <li>kala patthar (4)</li>
+              </ul>
+            </li>
+            <li>sydney
+              <ul>
+                <li>bondi (5)</li>
+                <li>opera house (6)</li>
+                <li>manly ferry (7)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- line 17: table with 10 columns, 5 rows -->
+      <span style="font-weight:600;">line 17 · 10 columns, 5 rows</span>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>place</th><th>temp</th><th>wind</th><th>hum</th><th>feel</th><th>sound</th><th>smell</th><th>taste</th><th>memory</th><th>date</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>sahara</td><td>38°C</td><td>12k/h</td><td>8%</td><td>warm</td><td>silence</td><td>sand</td><td>mint</td><td>dunes</td><td>14 mar</td></tr>
+            <tr><td>everest</td><td>-9°C</td><td>25k/h</td><td>30%</td><td>cold</td><td>wind</td><td>ice</td><td>oxygen</td><td>flags</td><td>23 feb</td></tr>
+            <tr><td>sydney</td><td>24°C</td><td>18k/h</td><td>65%</td><td>fresh</td><td>waves</td><td>salt</td><td>coffee</td><td>ferry</td><td>07 apr</td></tr>
+            <tr><td>sahara n.</td><td>12°C</td><td>5k/h</td><td>12%</td><td>cool</td><td>stars</td><td>smoke</td><td>tea</td><td>camp</td><td>15 mar</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- personal blog quote (already existing, but keeping it) -->
+      <div class="journey-quote">
+        “What connects the Sahara, Everest and Sydney? The stillness before dawn. Whether sand, snow or sea — the world wakes up the same way.”
+        <span>— excerpt from my journal, feb 2026</span>
+      </div>
+
+      <!-- afterthought / blog interaction -->
+      <div style="background: #f7f1ea; padding: 1.8rem; border-radius: 30px; margin-top: 2rem;">
+        <h4 style="font-size: 1.4rem; font-weight: 400; margin-bottom: 0.5rem;">/ guestbook</h4>
+        <p style="margin-bottom: 1rem;">If you’ve been to any of these places — or dream to — leave a comment below (well, this is a static demo, but you can imagine 🌍).</p>
+        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+          <span style="background: white; border-radius: 60px; padding: 0.3rem 1rem; border: 1px solid #c9b5a1;">🏜️ I brought back Sahara sand</span>
+          <span style="background: white; border-radius: 60px; padding: 0.3rem 1rem; border: 1px solid #c9b5a1;">🏔️ Everest base camp 2024</span>
+          <span style="background: white; border-radius: 60px; padding: 0.3rem 1rem; border: 1px solid #c9b5a1;">🌉 sydney local here!</span>
+        </div>
+      </div>
+
+      <!-- footer with signature (line 10 already done, but keeping) -->
+      <div class="footer-note">
+        <div>© 2026 · a personal blog by <strong>Grace hiuhu</strong></div>
+        <div style="display: flex; gap: 1.2rem;">
+          <span>📍 sahara </span>
+          <span>📍 everest </span>
+          <span>📍 sydney</span>
+        </div>
+      </div>
+    </div> <!-- end content -->
+  </div> <!-- end container -->
+  <!-- small extra personal touch: three words -->
+  <div style="text-align: center; max-width: 1000px; margin: 1rem auto 0; font-size: 0.8rem; color: #877b70;">desert · peak · harbour · always wander</div>
+</body>
+</html>
